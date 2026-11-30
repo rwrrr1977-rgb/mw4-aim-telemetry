@@ -1,0 +1,6 @@
+# Runtime dependencies for ATHENA // AIM LAB (100% passive, offline)
+pywebview>=5.3.0
+numpy>=1.26.0
+scipy>=1.13.0
+opencv-python>=4.10.0
+onnxruntime-gpu[cuda,cudnn]>=1.18.0

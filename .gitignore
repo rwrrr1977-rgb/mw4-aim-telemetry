@@ -1,0 +1,40 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Local user state, personal configs, reports & calibration history
+data/user_state.json
+data/match_log.json
+data/config.json
+data/profiles.json
+data/reports/
+config.json
+profiles.json
+user_state.json
+
+# Build outputs, portable bundles, backups & update caches
+dist/
+build/
+_backup/
+_update_tmp/
+*.zip
+*.exe
+
+# Local VOD clips, media & secrets
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+.env
+.env.*
+.api_key
+*.log
+.DS_Store
+Thumbs.db

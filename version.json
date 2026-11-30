@@ -1,0 +1,6 @@
+{
+  "version": "1.1.0",
+  "schema_version": 1,
+  "runtime_deps_hash": "py312-pywebview-cv-scipy-ortgpu-v2",
+  "github_repo": ""
+}
