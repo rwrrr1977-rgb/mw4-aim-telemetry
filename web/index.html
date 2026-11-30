@@ -305,10 +305,55 @@
             <div class="section-sub" id="game-engine-meta">Call of Duty: MW4 (2026) / Warzone · IW 2026 · yaw 0.0066 · HFOV 16:9</div>
           </div>
           <div class="head-actions">
-            <div style="width: 255px;" id="cs-game-select"></div>
+            <div class="seg-chips" id="seg-calc-mode">
+              <button type="button" class="chip-btn active" data-cmode="pro" data-i18n="mode_pro">Pro Mode</button>
+              <button type="button" class="chip-btn" data-cmode="quick" data-i18n="mode_quick">Quick (30s)</button>
+            </div>
+            <div style="width: 235px;" id="cs-game-select"></div>
             <button class="btn sm" id="btn-import-cfg" data-i18n="btn_import_cfg">Импорт конфига</button>
           </div>
         </div>
+
+        <!-- 30-Second Quick Setup Card -->
+        <div class="card-solid" id="quick-setup-card" style="display:none; flex-direction:column; gap:14px;">
+          <div class="card-head">
+            <div>
+              <span class="card-title" data-i18n="qs_title">30-Second Quick Setup</span>
+              <div class="sub-meta" style="margin-top:2px;" data-i18n="qs_sub">Pick your game, enter DPI & sens, tell us what feels off — get ready-to-copy numbers instantly</div>
+            </div>
+            <span class="sub-meta mono" id="qs-cm-badge">—</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label data-i18n="lbl_active_dpi">DPI</label>
+              <input type="number" id="qs-dpi" min="50" max="30000" step="10" />
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_hip_sens">Hipfire Sensitivity</label>
+              <input type="number" id="qs-sens" min="0.01" max="500" step="0.01" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label data-i18n="qs_step2">What feels off in gunfights?</label>
+              <div class="seg-chips full" id="seg-qs-feel">
+                <button type="button" class="chip-btn active" data-feel="over" data-i18n="qs_over">Overshooting (past target)</button>
+                <button type="button" class="chip-btn" data-feel="under" data-i18n="qs_under">Undershooting (short)</button>
+                <button type="button" class="chip-btn" data-feel="good" data-i18n="qs_good">Balanced (dial in ADS)</button>
+              </div>
+            </div>
+          </div>
+          <div class="callout red" id="qs-result-box" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+              <div class="sub-meta" id="qs-result-hint" style="margin-bottom:4px;">—</div>
+              <div class="mono" style="font-size:18px; font-weight:600; color:var(--text);" id="qs-result-vals">—</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn sm" id="btn-qs-copy" data-i18n="btn_copy">Copy</button>
+              <button type="button" class="btn primary sm" id="btn-qs-apply" data-i18n="qs_apply">Apply to Profile</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pro-calc-wrap" style="display:flex; flex-direction:column; gap:18px;">
 
         <!-- 4 Hero KPI Cards -->
         <div class="bento bento-4">
@@ -473,6 +518,7 @@
             </div>
             <span class="sub-meta mono" id="conv-result-cm">—</span>
           </div>
+        </div>
         </div>
       </section>
 
@@ -838,6 +884,7 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <script src="web_engine.js"></script>
   <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>

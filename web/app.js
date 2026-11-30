@@ -29,6 +29,10 @@
     vizRaf: null,
     vizStartTs: 0,
     backendDetected: false,
+    calcMode: "pro",
+    qsFeel: "over",
+    qsRecSens: null,
+    qsRecAds: null,
   };
 
   function t(key) {
@@ -429,6 +433,57 @@
     renderPresetHistory(gs.preset_history || []);
     updateRailTelemetry();
     recalcConverter();
+    updateQuickSetup();
+  }
+
+  function setCalcMode(mode) {
+    state.calcMode = mode === "quick" ? "quick" : "pro";
+    document.querySelectorAll("#seg-calc-mode .chip-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-cmode") === state.calcMode);
+    });
+    const qsCard = $("quick-setup-card");
+    const proWrap = $("pro-calc-wrap");
+    if (qsCard) qsCard.style.display = state.calcMode === "quick" ? "flex" : "none";
+    if (proWrap) proWrap.style.display = state.calcMode === "quick" ? "none" : "flex";
+    if (state.calcMode === "quick") updateQuickSetup();
+  }
+
+  function updateQuickSetup() {
+    if (!state.gameState) return;
+    const gs = state.gameState;
+    const p = gs.preset;
+    const prof = gs.profile;
+    const stepPct = state.hwState?.derived?.step_min_pct ? (state.hwState.derived.step_min_pct + 1.5) : 5.0;
+    const curSens = Number(prof.sensitivity);
+    const dec = p.sens_decimals ?? 2;
+    const adsDec = p.ads_decimals ?? 2;
+    const unit = p.sens_unit === "percent" ? "%" : "";
+
+    if ($("qs-dpi") && document.activeElement !== $("qs-dpi")) $("qs-dpi").value = Math.round(gs.effective_dpi);
+    if ($("qs-sens") && document.activeElement !== $("qs-sens")) $("qs-sens").value = curSens;
+    if ($("qs-cm-badge")) $("qs-cm-badge").textContent = `${gs.metrics.cm_per_360.toFixed(1)} ${t("unit_cm360")}`;
+
+    const adsRow = (gs.zoom_table || []).find((z) => z.zoom_factor > 1.0);
+    const baseAds = adsRow ? Number(adsRow.mdc_recommended_multiplier) : 0.92;
+    let recSens = curSens;
+    let recAds = baseAds;
+    let hintKey = "qs_res_good";
+    if (state.qsFeel === "over") {
+      recSens = Number((curSens * (1 - stepPct / 100)).toFixed(dec));
+      recAds = Number(Math.max(0.5, baseAds * 0.96).toFixed(adsDec));
+      hintKey = "qs_res_over";
+    } else if (state.qsFeel === "under") {
+      recSens = Number((curSens * (1 + stepPct / 100)).toFixed(dec));
+      recAds = Number(Math.min(1.5, baseAds * 1.04).toFixed(adsDec));
+      hintKey = "qs_res_under";
+    }
+    state.qsRecSens = recSens;
+    state.qsRecAds = recAds;
+    if ($("qs-result-hint")) $("qs-result-hint").textContent = t(hintKey);
+    if ($("qs-result-vals")) {
+      const adsLbl = adsRow ? adsRow.label : "1x ADS";
+      $("qs-result-vals").textContent = `Hipfire: ${recSens.toFixed(dec)}${unit}  ·  ${adsLbl}: ${recAds.toFixed(adsDec)}`;
+    }
   }
 
   function renderZoomTable(rows, decimals = 2) {
@@ -1256,6 +1311,48 @@
         }
       };
     });
+
+    // Quick Setup vs Pro Mode toggles
+    document.querySelectorAll("#seg-calc-mode .chip-btn").forEach((btn) => {
+      btn.onclick = () => setCalcMode(btn.getAttribute("data-cmode"));
+    });
+    document.querySelectorAll("#seg-qs-feel .chip-btn").forEach((btn) => {
+      btn.onclick = () => {
+        state.qsFeel = btn.getAttribute("data-feel") || "over";
+        document.querySelectorAll("#seg-qs-feel .chip-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        updateQuickSetup();
+      };
+    });
+    if ($("qs-dpi")) {
+      $("qs-dpi").addEventListener("change", () => {
+        $("in-dpi").value = $("qs-dpi").value;
+        pushGameProfile({ use_true_dpi: false, dpi: parseFloat($("qs-dpi").value) || 1600 });
+      });
+    }
+    if ($("qs-sens")) {
+      $("qs-sens").addEventListener("change", () => {
+        $("in-sens").value = $("qs-sens").value;
+        pushGameProfile({ sensitivity: parseFloat($("qs-sens").value) || 2.9 });
+      });
+    }
+    if ($("btn-qs-copy")) {
+      $("btn-qs-copy").onclick = () => {
+        if ($("qs-result-vals")) copyText($("qs-result-vals").textContent);
+      };
+    }
+    if ($("btn-qs-apply")) {
+      $("btn-qs-apply").onclick = async () => {
+        if (!state.qsRecSens) return;
+        $("in-sens").value = state.qsRecSens;
+        await pushGameProfile({ sensitivity: state.qsRecSens });
+        showToast(t("toast_rec_applied"));
+      };
+    }
+    // On Web (GitHub Pages), land directly on Quick Setup Calculator so visitors get instant value in 5 seconds!
+    if (window.__IS_WEB_MODE) {
+      setCalcMode("quick");
+      switchView("calc");
+    }
 
     // Ergonomics & Inertia/Glide 1-click selectors
     $("btn-goto-cal").onclick = () => switchView("dpi");
