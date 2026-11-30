@@ -28,6 +28,32 @@
       ]
     },
     {
+      "id": "apex_legends",
+      "name": "Apex Legends",
+      "engine": "Source (Respawn)",
+      "yaw": 0.022,
+      "fov_type": "HFOV_4_3",
+      "fov_min": 70.0,
+      "fov_max": 110.0,
+      "default_fov": 110.0,
+      "fov_locked": false,
+      "default_sens": 1.2,
+      "sens_unit": "scalar",
+      "sens_decimals": 2,
+      "ads_decimals": 2,
+      "hipfire_setting_name": "Mouse Sensitivity",
+      "ads_setting_prefix": "Per-Optic ADS",
+      "ads_scaling": "mdv_relative",
+      "default_mdv_coeff": 1.33,
+      "default_zoom_tiers": [
+        { "label": "Hipfire", "zoom_factor": 1.0, "multiplier": 1.0 },
+        { "label": "1x (HCOG / Holo)", "zoom_factor": 1.25, "multiplier": 1.0 },
+        { "label": "2x (Bruiser)", "zoom_factor": 2.0, "multiplier": 1.0 },
+        { "label": "3x (Ranger)", "zoom_factor": 3.0, "multiplier": 1.0 },
+        { "label": "4x–8x (Sniper)", "zoom_factor": 6.0, "multiplier": 1.0 }
+      ]
+    },
+    {
       "id": "battlefield",
       "name": "Battlefield (2042 / Frostbite)",
       "engine": "Frostbite",
