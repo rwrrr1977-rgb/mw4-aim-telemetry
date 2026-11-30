@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 // Профиль и стол</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-static"></div>
+
+  <div class="app-shell">
+    <!-- Floating Left Rail (~212px) -->
+    <aside class="left-rail">
+      <div>
+        <div class="rail-head">
+          <span class="rail-index" id="rail-active-idx">01 //</span>
+          <span class="leica-dot" title="Offline Passive Engine"></span>
+        </div>
+
+        <nav class="rail-nav">
+          <button class="rail-btn active" data-view="profile" data-idx="01 //" data-title-key="title_profile">
+            <span class="rail-btn-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="6"/><line x1="12" y1="7" x2="12" y2="11"/></svg>
+              <span data-i18n="nav_profile">Профиль и стол</span>
+            </span>
+            <span class="rail-dot"></span>
+          </button>
+          <button class="rail-btn" data-view="calc" data-idx="02 //" data-title-key="title_calc">
+            <span class="rail-btn-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+              <span data-i18n="nav_calc">Калькулятор и слоты</span>
+            </span>
+            <span class="rail-dot"></span>
+          </button>
+          <button class="rail-btn" data-view="dpi" data-idx="03 //" data-title-key="title_dpi">
+            <span class="rail-btn-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M7 8v8M17 8v8"/></svg>
+              <span data-i18n="nav_dpi">Калибратор True DPI</span>
+            </span>
+            <span class="rail-dot"></span>
+          </button>
+          <button class="rail-btn" data-view="vod" data-idx="04 //" data-title-key="title_vod">
+            <span class="rail-btn-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="7,5 19,12 7,19" stroke-linejoin="round"/></svg>
+              <span data-i18n="nav_vod">VOD Анализ</span>
+            </span>
+            <span class="rail-dot"></span>
+          </button>
+          <button class="rail-btn" data-view="advisor" data-idx="05 //" data-title-key="title_advisor">
+            <span class="rail-btn-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>
+              <span data-i18n="nav_advisor">Отчёт и история</span>
+            </span>
+            <span class="rail-dot"></span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-footer">
+        <div class="seg-chips full" id="seg-lang" style="margin-bottom:2px;">
+          <button type="button" class="chip-btn active" data-lang="en" style="height:26px; font-size:11.5px; font-family:var(--font-mono);">EN</button>
+          <button type="button" class="chip-btn" data-lang="ru" style="height:26px; font-size:11.5px; font-family:var(--font-mono);">RU</button>
+        </div>
+        <div class="rail-telemetry">
+          <div class="rail-tel-row">
+            <span data-i18n="rail_accel">Ускорение</span>
+            <span class="rail-tel-val red" id="pill-backend-txt">CUDA</span>
+          </div>
+          <div class="rail-tel-row">
+            <span id="pill-dpi-lbl">True DPI</span>
+            <span class="rail-tel-val" id="pill-dpi-txt">1600</span>
+          </div>
+          <div class="rail-tel-row">
+            <span data-i18n="rail_ver">Версия</span>
+            <span class="rail-tel-val" id="ver-chip">v1.1.0</span>
+          </div>
+        </div>
+        <button class="btn sm" id="btn-open-maint" data-i18n="btn_updates" style="width:100%;">Обновления</button>
+      </div>
+    </aside>
+
+    <!-- Main Scroll Viewport -->
+    <main class="main-viewport">
+
+      <!-- ==================== 01 // ПРОФИЛЬ И СТОЛ ==================== -->
+      <section class="view active" id="view-profile">
+        <div class="section-head">
+          <div>
+            <div class="section-title-group">
+              <span class="section-idx">01 //</span>
+              <h1 class="section-title" data-i18n="sec1_title">Профиль и стол</h1>
+            </div>
+            <div class="section-sub" data-i18n="sec1_sub">True DPI, инерция мыши, тип глайда ковра, хват, раскладка пальцев и рабочая зона</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn primary sm" id="btn-goto-cal" data-i18n="btn_goto_cal">Калибровать True DPI →</button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <div class="bento bento-4">
+          <div class="kpi accent">
+            <div class="kpi-lbl" data-i18n="kpi_hip_cm360">Hipfire см/360°</div>
+            <div class="kpi-val" id="prof-kpi-cm360">—</div>
+            <div class="kpi-unit" id="prof-kpi-cm180">180°: — см</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" id="prof-kpi-dpi-lbl">True DPI</div>
+            <div class="kpi-val" id="prof-kpi-dpi">—</div>
+            <div class="kpi-unit" id="prof-kpi-dpi-dev">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" data-i18n="kpi_ctrl_idx">Индекс контроля</div>
+            <div class="kpi-val" id="hw-ctrl-idx">0.00</div>
+            <div class="kpi-unit" id="hw-step-lbl">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" data-i18n="kpi_desk_space">Рабочая зона</div>
+            <div class="kpi-val" id="prof-kpi-space">48 cm</div>
+            <div class="kpi-unit" id="prof-kpi-corridor">—</div>
+          </div>
+        </div>
+
+        <!-- Ergonomics Card: Grip & Finger Layout Visual Schematics -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="card_ergo_title">Хват мыши, раскладка пальцев и стол</span>
+            <span class="sub-meta mono" id="ergo-summary-badge">CLAW · 1-2-2 · 48 CM</span>
+          </div>
+
+          <div class="ergo-grid">
+            <!-- Grip Type Selector (4 SVG schematics) -->
+            <div class="ergo-block">
+              <div class="ergo-label" data-i18n="lbl_grip_type">Тип хвата (зоны опоры выделены красным)</div>
+              <div class="grip-cards" id="grip-selector">
+                <button type="button" class="visual-choice" data-grip="palm">
+                  <svg class="mouse-svg" viewBox="0 0 84 64" fill="none">
+                    <path d="M12 48 C14 30, 32 20, 56 22 C68 23, 75 34, 76 48 Z" stroke="#676E7C" stroke-width="1.6" fill="rgba(255,255,255,0.03)"/>
+                    <line x1="10" y1="49" x2="78" y2="49" stroke="#3A404D" stroke-width="1.2"/>
+                    <path class="contact-zone" d="M16 44 C20 29, 36 22, 66 26" stroke="#E03E36" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle class="contact-dot" cx="26" cy="34" r="3.2" fill="#E03E36"/>
+                    <circle class="contact-dot" cx="46" cy="24" r="3" fill="#E03E36"/>
+                    <circle class="contact-dot" cx="64" cy="27" r="2.8" fill="#E03E36"/>
+                  </svg>
+                  <span class="vc-title">Palm</span>
+                  <span class="vc-sub" data-i18n="grip_palm_sub">Ладонный · 32–58 см</span>
+                </button>
+
+                <button type="button" class="visual-choice active" data-grip="claw">
+                  <svg class="mouse-svg" viewBox="0 0 84 64" fill="none">
+                    <path d="M12 48 C14 30, 32 20, 56 22 C68 23, 75 34, 76 48 Z" stroke="#676E7C" stroke-width="1.6" fill="rgba(255,255,255,0.03)"/>
+                    <line x1="10" y1="49" x2="78" y2="49" stroke="#3A404D" stroke-width="1.2"/>
+                    <path d="M22 36 C32 14, 52 10, 64 26" stroke="#9AA1AE" stroke-width="1.5" stroke-dasharray="2.5 2.5" fill="none"/>
+                    <circle class="contact-dot" cx="20" cy="39" r="3.8" fill="#E03E36"/>
+                    <circle class="contact-dot" cx="64" cy="27" r="3.4" fill="#E03E36"/>
+                  </svg>
+                  <span class="vc-title">Claw</span>
+                  <span class="vc-sub" data-i18n="grip_claw_sub">Коготь · 26–46 см</span>
+                </button>
+
+                <button type="button" class="visual-choice" data-grip="fingertip">
+                  <svg class="mouse-svg" viewBox="0 0 84 64" fill="none">
+                    <path d="M12 48 C14 30, 32 20, 56 22 C68 23, 75 34, 76 48 Z" stroke="#676E7C" stroke-width="1.6" fill="rgba(255,255,255,0.03)"/>
+                    <line x1="10" y1="49" x2="78" y2="49" stroke="#3A404D" stroke-width="1.2"/>
+                    <path d="M16 26 C30 14, 50 12, 66 27" stroke="#9AA1AE" stroke-width="1.4" stroke-dasharray="2.5 2.5" fill="none"/>
+                    <circle class="contact-dot" cx="65" cy="27" r="4" fill="#E03E36"/>
+                    <circle class="contact-dot" cx="56" cy="36" r="2.4" fill="#E03E36" opacity="0.7"/>
+                  </svg>
+                  <span class="vc-title">Fingertip</span>
+                  <span class="vc-sub" data-i18n="grip_finger_sub">Пальцевый · 20–38 см</span>
+                </button>
+
+                <button type="button" class="visual-choice" data-grip="hybrid">
+                  <svg class="mouse-svg" viewBox="0 0 84 64" fill="none">
+                    <path d="M12 48 C14 30, 32 20, 56 22 C68 23, 75 34, 76 48 Z" stroke="#676E7C" stroke-width="1.6" fill="rgba(255,255,255,0.03)"/>
+                    <line x1="10" y1="49" x2="78" y2="49" stroke="#3A404D" stroke-width="1.2"/>
+                    <path class="contact-zone" d="M18 42 C24 31, 34 26, 40 25" stroke="#E03E36" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M40 25 C50 18, 58 20, 65 27" stroke="#9AA1AE" stroke-width="1.4" stroke-dasharray="2.5 2.5" fill="none"/>
+                    <circle class="contact-dot" cx="65" cy="27" r="3.4" fill="#E03E36"/>
+                  </svg>
+                  <span class="vc-title">Hybrid</span>
+                  <span class="vc-sub" data-i18n="grip_hybrid_sub">Гибридный · 24–48 см</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Finger Layout Selector (1-2-2 vs 1-3-1 SVG top-down schematics) -->
+            <div class="ergo-block">
+              <div class="ergo-label" data-i18n="lbl_finger_layout">Раскладка пальцев (ЛКМ / Колесо / ПКМ)</div>
+              <div class="layout-cards" id="layout-selector">
+                <button type="button" class="visual-choice layout-choice active" data-layout="1-2-2">
+                  <svg class="mouse-top-svg" viewBox="0 0 64 76" fill="none">
+                    <rect x="14" y="6" width="36" height="64" rx="17" stroke="#676E7C" stroke-width="1.6" fill="rgba(255,255,255,0.03)"/>
+                    <line x1="14" y1="30" x2="50" y2="30" stroke="#3A404D" stroke-width="1.2"/>
+                    <line x1="32" y1="6" x2="32" y2="30" stroke="#3A404D" stroke-width="1.2"/>
+                    <rect x="29.5" y="13" width="5" height="11" rx="2.5" stroke="#9AA1AE" stroke-width="1.2" fill="#17191D"/>
+                    <circle class="contact-dot" cx="23" cy="19" r="3.8" fill="#E03E36"/>
+                    <circle class="contact-dot" cx="41" cy="19" r="3.8" fill="#E03E36"/>
+                    <circle cx="11" cy="44" r="2.2" fill="#9AA1AE"/>
+                    <circle cx="53" cy="40" r="2.2" fill="#9AA1AE"/>
+                    <circle cx="53" cy="49" r="2.2" fill="#9AA1AE"/>
+                  </svg>
+                  <div class="vc-body">
+                    <span class="vc-title">1-2-2 <span class="vc-tag" data-i18n="tag_standard">Стандарт</span></span>
+                    <span class="vc-sub" data-i18n="layout_122_sub">2 пальца сверху: ЛКМ + ПКМ, переброс указательного на колесо</span>
+                  </div>
+                </button>
+
+                <button type="button" class="visual-choice layout-choice" data-layout="1-3-1">
+                  <svg class="mouse-top-svg" viewBox="0 0 64 76" fill="none">
+                    <rect x="14" y="6" width="36" height="64" rx="17" stroke="#676E7C" stroke-width="1.6" fill="rgba(255,255,255,0.03)"/>
+                    <line x1="14" y1="30" x2="50" y2="30" stroke="#3A404D" stroke-width="1.2"/>
+                    <line x1="32" y1="6" x2="32" y2="30" stroke="#3A404D" stroke-width="1.2"/>
+                    <rect x="29.5" y="13" width="5" height="11" rx="2.5" stroke="#E03E36" stroke-width="1.4" fill="rgba(224,62,54,0.2)"/>
+                    <circle class="contact-dot" cx="22" cy="19" r="3.5" fill="#E03E36"/>
+                    <circle class="contact-dot" cx="32" cy="18.5" r="3.2" fill="#E03E36"/>
+                    <circle class="contact-dot" cx="42" cy="19" r="3.5" fill="#E03E36"/>
+                    <circle cx="11" cy="44" r="2.2" fill="#9AA1AE"/>
+                    <circle cx="53" cy="45" r="2.2" fill="#9AA1AE"/>
+                  </svg>
+                  <div class="vc-body">
+                    <span class="vc-title">1-3-1 <span class="vc-tag red" data-i18n="tag_adapt">Адаптация</span></span>
+                    <span class="vc-sub" data-i18n="layout_131_sub">3 пальца сверху: ЛКМ, средний на колесе, безымянный на ПКМ</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desk Space Quick Chips + Ergonomics Corridor Bar -->
+          <div class="space-row">
+            <div class="space-controls">
+              <span class="ergo-label" style="margin:0;" data-i18n="lbl_desk_width">Ширина зоны под мышь (см):</span>
+              <div class="seg-chips" id="space-chips">
+                <button type="button" class="chip-btn" data-space="35">35</button>
+                <button type="button" class="chip-btn" data-space="45">45</button>
+                <button type="button" class="chip-btn" data-space="50">50</button>
+                <button type="button" class="chip-btn" data-space="60">60+</button>
+              </div>
+              <input type="number" id="hw-space-cm" step="0.5" min="15" max="150" style="width:92px;" />
+            </div>
+            <div class="callout" id="ergo-corridor-banner" style="margin-top:10px;">—</div>
+          </div>
+        </div>
+
+        <!-- Lightweight Inertia, Glide & Sensor Card (No bulky model catalog) -->
+        <div class="bento bento-2">
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-head">
+              <span class="card-title" data-i18n="card_inertia_title">Инерция мыши и глайд ковра</span>
+              <span class="sub-meta mono" id="hw-jitter-lbl">—</span>
+            </div>
+
+            <div class="field">
+              <label data-i18n="lbl_weight_class">Класс веса мыши (инерция остановки)</label>
+              <div class="seg-chips full" id="seg-weight-class">
+                <button type="button" class="chip-btn active" data-val="ultralight" data-i18n="w_ultralight">Ultralight (&lt;55 г)</button>
+                <button type="button" class="chip-btn" data-val="medium" data-i18n="w_medium">Medium (55–75 г)</button>
+                <button type="button" class="chip-btn" data-val="heavy" data-i18n="w_heavy">Heavy (&gt;75 г)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label data-i18n="lbl_pad_surface">Поверхность коврика (глайд и трение)</label>
+              <div class="seg-chips full" id="seg-pad-surface">
+                <button type="button" class="chip-btn active" data-val="speed_glass">Speed / Glass</button>
+                <button type="button" class="chip-btn" data-val="hybrid">Hybrid</button>
+                <button type="button" class="chip-btn" data-val="control">Control</button>
+              </div>
+            </div>
+
+            <div class="callout" id="hw-warnings-box" style="margin-top:auto;">—</div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-head">
+              <span class="card-title" data-i18n="card_sensor_title">Сенсор и True DPI</span>
+              <span class="sub-meta mono" id="hw-dpi-dev-lbl">—</span>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label data-i18n="lbl_true_dpi_main">True DPI (главный)</label><input type="number" id="hw-tdpix" step="0.1" data-i18n-ph="ph_true_dpi" placeholder="Calibrate in tab 03" /></div>
+              <div class="field"><label data-i18n="lbl_nom_dpi">Номинальный DPI (fallback)</label><input type="number" id="hw-dpix" step="50" /></div>
+              <div class="field"><label data-i18n="lbl_polling">Частота опроса (Hz)</label><div id="cs-hw-polling"></div></div>
+              <div class="field"><label data-i18n="lbl_accel">Внешнее ускорение</label><div id="cs-hw-accel"></div></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:2px;">
+              <div class="toggle-row"><span>Motion Sync</span><label class="toggle"><input type="checkbox" id="hw-msync" /><span class="toggle-slider"></span></label></div>
+              <div class="toggle-row"><span>Angle Snapping</span><label class="toggle"><input type="checkbox" id="hw-asnap" /><span class="toggle-slider"></span></label></div>
+              <div class="toggle-row"><span>Ripple Control</span><label class="toggle"><input type="checkbox" id="hw-ripple" /><span class="toggle-slider"></span></label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 02 // КАЛЬКУЛЯТОР И СЛОТЫ ==================== -->
+      <section class="view" id="view-calc">
+        <div class="section-head">
+          <div>
+            <div class="section-title-group">
+              <span class="section-idx">02 //</span>
+              <h1 class="section-title" data-i18n="sec2_title">Калькулятор и слоты MW4 / Warzone</h1>
+            </div>
+            <div class="section-sub" id="game-engine-meta">Call of Duty: MW4 (2026) / Warzone · IW 2026 · yaw 0.0066 · HFOV 16:9</div>
+          </div>
+          <div class="head-actions">
+            <div style="width: 255px;" id="cs-game-select"></div>
+            <button class="btn sm" id="btn-import-cfg" data-i18n="btn_import_cfg">Импорт конфига</button>
+          </div>
+        </div>
+
+        <!-- 4 Hero KPI Cards -->
+        <div class="bento bento-4">
+          <div class="kpi accent">
+            <div class="kpi-lbl" data-i18n="kpi_hip_360">Hipfire 360°</div>
+            <div class="kpi-val" id="kpi-cm360">29.88</div>
+            <div class="kpi-unit" data-i18n="unit_cm_turn">см на оборот</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" data-i18n="kpi_hip_180">Hipfire 180°</div>
+            <div class="kpi-val" id="kpi-cm180">14.94</div>
+            <div class="kpi-unit" data-i18n="unit_cm_180">см на разворот</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">eDPI</div>
+            <div class="kpi-val" id="kpi-edpi">4640</div>
+            <div class="kpi-unit" data-i18n="kpi_eff">эффективный</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">VFOV / HFOV</div>
+            <div class="kpi-val sm" id="kpi-vfov">88.5°</div>
+            <div class="kpi-unit" id="kpi-hfov">16:9 · 120.0°</div>
+          </div>
+        </div>
+
+        <!-- MW4 Core Parameters + MDC Controls -->
+        <div class="bento bento-60-40">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" data-i18n="card_mw4_title">Механика прицеливания MW4 (2026)</span>
+              <label class="toggle-row" style="gap:10px; padding:0;">
+                <span style="font-size:13px; color:var(--steel);" data-i18n="lbl_use_tdpi">Использовать True DPI</span>
+                <span class="toggle"><input type="checkbox" id="chk-use-true-dpi" checked /><span class="toggle-slider"></span></span>
+              </label>
+            </div>
+
+            <div class="form-grid" style="margin-top:14px;">
+              <div class="field">
+                <label data-i18n="lbl_active_dpi">DPI мыши (активный)</label>
+                <input type="number" id="in-dpi" min="50" max="30000" step="10" />
+              </div>
+              <div class="field">
+                <label id="lbl-sens" data-i18n="lbl_hip_sens">Чувствительность Hipfire</label>
+                <input type="number" id="in-sens" min="0.01" max="500" step="0.01" />
+              </div>
+              <div class="field">
+                <label data-i18n="lbl_base_fov">Базовый FOV</label>
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <input type="number" id="in-fov" min="60" max="120" step="1" style="width:82px; flex-shrink:0;" />
+                  <input type="range" id="sl-fov" min="60" max="120" step="1" />
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="lbl_ads_fov">Режим ADS FOV</label>
+                <div class="seg-chips full" id="seg-ads-fov">
+                  <button type="button" class="chip-btn active" data-val="affected">Affected</button>
+                  <button type="button" class="chip-btn" data-val="independent">Independent</button>
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="lbl_ads_type">Тип чувствительности ADS</label>
+                <div class="seg-chips full" id="seg-ads-type">
+                  <button type="button" class="chip-btn active" data-val="relative">Relative (MDC)</button>
+                  <button type="button" class="chip-btn" data-val="legacy">Legacy</button>
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="lbl_ads_timing">Тайминг перехода ADS</label>
+                <div class="seg-chips full" id="seg-ads-timing">
+                  <button type="button" class="chip-btn" data-val="instant">Instant</button>
+                  <button type="button" class="chip-btn active" data-val="gradual">Gradual</button>
+                  <button type="button" class="chip-btn" data-val="after_zoom">After Zoom</button>
+                </div>
+              </div>
+              <div class="field" style="grid-column: 1 / -1;">
+                <label data-i18n="lbl_optic_pos">Положение прицела (визуал. отдача)</label>
+                <div class="seg-chips full" id="seg-optic-pos">
+                  <button type="button" class="chip-btn active" data-val="far" data-i18n="optic_far">Far</button>
+                  <button type="button" class="chip-btn" data-val="default" data-i18n="optic_default">Default</button>
+                  <button type="button" class="chip-btn" data-val="close" data-i18n="optic_close">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mdc-bar">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <span class="ergo-label" style="margin:0;" data-i18n="lbl_mdc">Monitor Distance Coefficient (MDC):</span>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div class="seg-chips" id="mdc-chips">
+                    <button type="button" class="chip-btn" data-mdc="0.00">0.00</button>
+                    <button type="button" class="chip-btn active" data-mdc="1.33">1.33</button>
+                    <button type="button" class="chip-btn" data-mdc="1.78">1.78</button>
+                    <button type="button" class="chip-btn" data-mdc="2.33">2.33</button>
+                  </div>
+                  <input type="number" id="in-mdv" min="0" max="5" step="0.01" style="width:82px;" />
+                </div>
+              </div>
+              <div class="callout" id="mdc-mode-note" style="margin-top:10px;">—</div>
+            </div>
+          </div>
+
+          <!-- Preset History & Rollback Card -->
+          <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card-head">
+              <span class="card-title" data-i18n="card_history_title">История пресетов</span>
+              <span class="sub-meta mono" id="history-count-lbl">0</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="in-snap-name" data-i18n-ph="ph_snap_name" placeholder="Preset name" />
+              <button class="btn primary sm" id="btn-save-snap" data-i18n="btn_save" style="flex-shrink:0;">Сохранить</button>
+            </div>
+            <div class="history-list" id="preset-history-list"></div>
+          </div>
+        </div>
+
+        <!-- MW4 Zoom Slot Matrix (NO backdrop-filter on table!) -->
+        <div class="card-solid">
+          <div class="card-head" style="margin-bottom:12px;">
+            <div>
+              <span class="card-title" data-i18n="card_slots_title">Матрица множителей по кратностям (шаг 0.01)</span>
+              <div class="sub-meta" style="margin-top:2px;" data-i18n="card_slots_sub">Расчёт учитывает FOV, Affected/Independent и MDC — копируй готовые числа в один клик</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn primary sm" id="btn-apply-mdc" data-i18n="btn_apply_mdc">Применить MDC-слоты</button>
+              <button class="btn sm" id="btn-copy-all-slots" data-i18n="btn_copy_all">Копировать все</button>
+              <button class="btn sm" id="btn-add-tier" data-i18n="btn_add_slot">+ Слот</button>
+              <button class="btn sm" id="btn-reset-tiers" data-i18n="btn_reset">Сброс</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_slot">Слот кратности</th>
+                  <th data-i18n="th_zoom">Кратность</th>
+                  <th data-i18n="th_mult">Множитель MW4</th>
+                  <th class="num">VFOV / HFOV</th>
+                  <th class="num" data-i18n="th_cm360">см/360°</th>
+                  <th class="num" data-i18n="th_mdc_ref">MDC-ориентир</th>
+                  <th class="num" data-i18n="th_action">Действие</th>
+                </tr>
+              </thead>
+              <tbody id="zoom-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Secondary Cross-Game Reference Converter -->
+        <div class="card-solid">
+          <div class="card-head" style="margin-bottom:12px;">
+            <span class="card-title" data-i18n="card_xgame_title">Перенос чувствительности в другие шутеры</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <div style="width:190px;" id="cs-conv-dst"></div>
+              <div style="width:190px;" id="cs-conv-method"></div>
+              <button class="btn sm" id="btn-copy-conv" data-i18n="btn_copy">Копировать</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+            <div>
+              <span class="sub-meta" data-i18n="lbl_target_val">Целевое значение:</span>
+              <span class="dot-num" style="font-size:32px; color:var(--text); margin-left:10px;" id="conv-result-sens">—</span>
+            </div>
+            <span class="sub-meta mono" id="conv-result-cm">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 03 // КАЛИБРАТОР TRUE DPI ==================== -->
+      <section class="view" id="view-dpi">
+        <div class="section-head">
+          <div>
+            <div class="section-title-group">
+              <span class="section-idx">03 //</span>
+              <h1 class="section-title" data-i18n="sec3_title">Калибратор True DPI</h1>
+            </div>
+            <div class="section-sub" data-i18n="sec3_sub">Аппаратный замер реального DPI сенсора через Win32 Raw Input (WM_INPUT, до 8000 Hz)</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn sm" id="btn-reset-dpi" data-i18n="btn_reset">Сброс</button>
+            <button class="btn primary sm" id="btn-apply-dpi" data-i18n="btn_apply_dpi" disabled>Применить True DPI</button>
+          </div>
+        </div>
+
+        <div class="bento bento-60-40">
+          <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card-head">
+              <span class="card-title" data-i18n="card_cal_title">Замер по физической дистанции</span>
+              <span class="sub-meta mono" id="cal-state-lbl">—</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label data-i18n="lbl_cal_dist">Дистанция по линейке (см)</label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <input type="number" id="cal-dist" value="20" min="2" max="100" step="0.5" style="width:90px;" />
+                  <div class="seg-chips" id="cal-dist-chips">
+                    <button type="button" class="chip-btn" data-dist="10">10</button>
+                    <button type="button" class="chip-btn active" data-dist="20">20</button>
+                    <button type="button" class="chip-btn" data-dist="30">30</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="lbl_cal_axis">Ось измерения</label>
+                <div id="cs-cal-axis"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:26px; padding:10px 0;">
+              <button class="dpi-ring" id="dpi-ring-btn">
+                <span class="dpi-ring-num" id="dpi-ring-val">START</span>
+                <span class="dpi-ring-sub" id="dpi-ring-sub">or Spacebar</span>
+              </button>
+              <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+                <div class="bento bento-2" style="gap:10px;">
+                  <div class="kpi" style="padding:12px 14px;">
+                    <div class="kpi-lbl" data-i18n="lbl_counts">Сырые отсчёты (Counts)</div>
+                    <div class="kpi-val sm" id="cal-counts">0</div>
+                  </div>
+                  <div class="kpi" style="padding:12px 14px;">
+                    <div class="kpi-lbl" data-i18n="lbl_dev">Отклонение от номинала</div>
+                    <div class="kpi-val sm" id="cal-dev">—</div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <span class="sub-meta" data-i18n="lbl_hz">Фактическая частота опроса (Hz)</span>
+                    <span class="sub-meta mono" id="cal-hz-lbl">0 Hz</span>
+                  </div>
+                  <div class="hz-dots" id="hz-dots-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card-head"><span class="card-title" data-i18n="card_cal_help_title">Инструкция точного замера</span></div>
+            <div class="callout" data-i18n-html="cal_help_html"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 04 // VOD АНАЛИЗ ==================== -->
+      <section class="view" id="view-vod">
+        <div class="section-head">
+          <div>
+            <div class="section-title-group">
+              <span class="section-idx">04 //</span>
+              <h1 class="section-title" data-i18n="sec4_title">Офлайн CV-анализ VOD</h1>
+            </div>
+            <div class="section-sub" data-i18n="sec4_sub">Анализ записей ShadowPlay / OBS на базе Optical Flow и ONNX Runtime CUDA</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn sm" id="btn-choose-onnx">models/yolo11n.onnx</button>
+            <button class="btn primary sm" id="btn-choose-vod" data-i18n="btn_choose_vod">Выбрать видеофайл</button>
+          </div>
+        </div>
+
+        <div class="bento bento-65-35">
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-head">
+              <span class="card-title" data-i18n="card_preview_title">Превью клипа</span>
+              <span class="sub-meta mono" id="vod-file-name" data-i18n="vod_no_file">Файл не выбран</span>
+            </div>
+            <div class="video-box" id="vod-preview-box" data-i18n="vod_drop_hint">
+              Нажмите «Выбрать видеофайл» для загрузки клипа (60–120 FPS, до 1440p/4K)
+            </div>
+            <div class="hatched-bar"><div class="hatched-fill red" id="cv-progress-fill"></div></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div style="display:flex; gap:10px;">
+                <button class="btn primary sm" id="btn-start-cv" data-i18n="btn_start_cv" disabled>Запустить анализ</button>
+                <button class="btn sm" id="btn-cancel-cv" data-i18n="btn_cancel" disabled>Отмена</button>
+              </div>
+              <span class="dot-num" style="color:var(--leica-red); font-size:15px;" id="cv-speed-lbl">IDLE</span>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card-head"><span class="card-title" data-i18n="card_meta_title">Метаданные файла</span></div>
+            <div class="bento bento-2" style="gap:10px;">
+              <div class="kpi" style="padding:11px 13px;"><div class="kpi-lbl" data-i18n="m_res">Разрешение</div><div class="kpi-val sm" style="font-size:17px;" id="vod-res">—</div></div>
+              <div class="kpi" style="padding:11px 13px;"><div class="kpi-lbl">FPS</div><div class="kpi-val sm red" style="font-size:17px;" id="vod-fps">—</div></div>
+              <div class="kpi" style="padding:11px 13px;"><div class="kpi-lbl" data-i18n="m_dur">Длительность</div><div class="kpi-val sm" style="font-size:17px;" id="vod-dur">—</div></div>
+              <div class="kpi" style="padding:11px 13px;"><div class="kpi-lbl" data-i18n="m_codec">Кодек</div><div class="kpi-val sm" style="font-size:17px;" id="vod-codec">—</div></div>
+              <div class="kpi" style="padding:11px 13px;"><div class="kpi-lbl" data-i18n="m_rate">Частота</div><div class="kpi-val sm" style="font-size:17px;" id="vod-vfr">—</div></div>
+              <div class="kpi" style="padding:11px 13px;"><div class="kpi-lbl" data-i18n="m_frames">Кадров</div><div class="kpi-val sm" style="font-size:17px;" id="vod-size">—</div></div>
+            </div>
+            <div class="callout" id="vod-warn-box" data-i18n="vod_wait_meta">Загрузите клип для проверки метаданных.</div>
+            <div class="callout mono" id="cv-status-txt" style="font-size:12.5px;" data-i18n="vod_wait_cv">Ожидание видеофайла...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 05 // ОТЧЁТ И ИСТОРИЯ ==================== -->
+      <section class="view" id="view-advisor">
+        <div class="section-head">
+          <div>
+            <div class="section-title-group">
+              <span class="section-idx">05 //</span>
+              <h1 class="section-title" data-i18n="sec5_title">Отчёт и история настроек MW4</h1>
+            </div>
+            <div class="section-sub" id="adv-session-meta" data-i18n="sec5_sub">Разбор по фазам ADS-in / ADS-hold / ADS-out и готовые значения</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn sm" id="btn-load-reports" data-i18n="btn_load_json">Загрузить JSON</button>
+            <button class="btn sm" id="btn-export-md" data-i18n="btn_export_md" disabled>Экспорт MD</button>
+            <button class="btn sm" id="btn-export-json" disabled>JSON</button>
+            <button class="btn primary sm" id="btn-apply-rec" data-i18n="btn_apply_rec" disabled>Применить в профиль</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Crosshair & ADS Phase Visualizer (always visible, auto-paused when hidden) -->
+        <div class="card-solid" id="flick-viz-card" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="card-head">
+            <div>
+              <span class="card-title" data-i18n="viz_title">Dynamic Flick & ADS Phase Visualizer</span>
+              <div class="sub-meta" style="margin-top:2px;" data-i18n="viz_sub">Live crosshair path relative to target — Overshoot vs Undershoot across ADS-in / ADS-hold / ADS-out</div>
+            </div>
+            <div class="seg-chips" id="seg-viz-mode">
+              <button type="button" class="chip-btn active" data-viz="overshoot" data-i18n="viz_mode_over">Overshoot</button>
+              <button type="button" class="chip-btn" data-viz="undershoot" data-i18n="viz_mode_under">Undershoot</button>
+              <button type="button" class="chip-btn" data-viz="clean" data-i18n="viz_mode_clean">On Target</button>
+            </div>
+          </div>
+          <div class="flick-viz-wrap">
+            <canvas id="flick-viz-canvas"></canvas>
+          </div>
+          <div class="viz-phase-strip">
+            <div class="viz-phase-pill" id="viz-p-in"><span>01 · ADS-in</span><span id="viz-p-in-val">—</span></div>
+            <div class="viz-phase-pill" id="viz-p-hold"><span>02 · ADS-hold</span><span id="viz-p-hold-val">—</span></div>
+            <div class="viz-phase-pill" id="viz-p-out"><span>03 · ADS-out</span><span id="viz-p-out-val">—</span></div>
+          </div>
+          <div class="callout" id="viz-rec-banner" style="font-size:12.5px;">—</div>
+        </div>
+
+        <div class="empty-state" id="adv-empty-state" style="padding:26px 20px;">
+          <div style="font-size:15px; font-weight:600; color:var(--text);" data-i18n="empty_title">Отчёт ещё не сформирован</div>
+          <div class="sub-meta" data-i18n="empty_sub">Запусти анализ клипа во вкладке «VOD Анализ» или загрузи ранее сохранённый *_report.json</div>
+          <div style="display:flex; gap:10px; margin-top:4px;">
+            <button class="btn primary sm" id="btn-empty-vod" data-i18n="btn_goto_vod">Перейти к VOD Анализу</button>
+            <button class="btn sm" id="btn-empty-load" data-i18n="btn_empty_load">Загрузить JSON отчёт</button>
+          </div>
+        </div>
+
+        <div id="adv-content" style="display:none; flex-direction:column; gap:18px;">
+          <!-- Primary Verdict Card -->
+          <div class="card verdict-card">
+            <div>
+              <div class="kpi-lbl" id="adv-primary-lbl" data-i18n="lbl_primary_rec">Главная рекомендация</div>
+              <div style="display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-top:4px;">
+                <span class="dot-num" style="font-size:38px; color:var(--text);" id="adv-primary-rec">—</span>
+                <span class="sub-meta mono" id="adv-primary-sub">—</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--steel); margin-top:6px;" id="adv-headline">—</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="vbadge clean" id="adv-conf-badge">—</span>
+              <button class="btn primary sm" id="btn-copy-primary" data-i18n="btn_copy">Копировать</button>
+            </div>
+          </div>
+
+          <!-- MW4 3-Phase ADS Breakdown (ADS-in / ADS-hold / ADS-out) -->
+          <div class="bento bento-3">
+            <div class="kpi">
+              <div class="kpi-lbl" data-i18n="phase_in_lbl">Фаза ADS-in (вход)</div>
+              <div class="kpi-val sm" id="phase-in-val">—</div>
+              <div class="kpi-unit" id="phase-in-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl" data-i18n="phase_hold_lbl">Фаза ADS-hold (ведение)</div>
+              <div class="kpi-val sm" id="phase-hold-val">—</div>
+              <div class="kpi-unit" id="phase-hold-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl" data-i18n="phase_out_lbl">Фаза ADS-out (выход)</div>
+              <div class="kpi-val sm" id="phase-out-val">—</div>
+              <div class="kpi-unit" id="phase-out-sub">—</div>
+            </div>
+          </div>
+
+          <!-- MW4 Timing + 1-3-1 Adaptation + Ergonomics Notes -->
+          <div class="card" id="adv-mw4-notes-card" style="display:flex; flex-direction:column; gap:8px;">
+            <div class="card-head"><span class="card-title" data-i18n="card_mw4_diag">Диагностика механик MW4 и эргономики</span></div>
+            <div id="adv-timing-notes" style="display:flex; flex-direction:column; gap:6px;"></div>
+            <div class="callout red" id="adv-adapt-note" style="display:none;"></div>
+            <div class="callout" id="adv-ergo-note"></div>
+          </div>
+
+          <!-- Per-Slot MW4 Ready Values Table (NO backdrop-filter) -->
+          <div class="card-solid">
+            <div class="card-head" style="margin-bottom:12px;">
+              <span class="card-title" data-i18n="card_slots_rec">Готовые значения по слотам MW4 / Warzone</span>
+              <span class="sub-meta mono" id="adv-dpi-meta">DPI: —</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_slot">Слот</th>
+                    <th data-i18n="th_ready_val">Готовое значение</th>
+                    <th class="num" data-i18n="th_cm360">см/360°</th>
+                    <th class="num" data-i18n="th_flicks">Флики</th>
+                    <th class="num" data-i18n="th_ou">Перелёты / Недолёты</th>
+                    <th data-i18n="th_reason">Техническое обоснование</th>
+                    <th class="num" data-i18n="th_copy">Копия</th>
+                  </tr>
+                </thead>
+                <tbody id="adv-slots-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="bento bento-2">
+            <div class="card-solid">
+              <div class="card-head" style="margin-bottom:10px;"><span class="card-title" data-i18n="chart_bars_title">Баланс перелётов и недолётов (%)</span></div>
+              <div style="height:220px;"><canvas id="chart-bars"></canvas></div>
+            </div>
+            <div class="card-solid">
+              <div class="card-head" style="margin-bottom:10px;"><span class="card-title" data-i18n="chart_traj_title">Траектория ошибки X (°)</span></div>
+              <div style="height:220px;"><canvas id="chart-traj"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Episode Inspector -->
+          <div class="bento bento-60-40">
+            <div class="card-solid">
+              <div class="card-head" style="margin-bottom:10px;">
+                <span class="card-title" data-i18n="card_inspector">Инспектор эпизодов</span>
+                <div style="width:190px;" id="cs-adv-scope"></div>
+              </div>
+              <div class="table-wrap" style="max-height:300px; overflow-y:auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="th_inc">Учёт</th>
+                      <th class="num">#</th>
+                      <th class="num" data-i18n="th_time">Время</th>
+                      <th data-i18n="th_slot">Слот</th>
+                      <th data-i18n="th_type">Тип</th>
+                      <th class="num" data-i18n="th_max">Макс°</th>
+                      <th class="num" data-i18n="th_smooth">Плавн.</th>
+                      <th class="num" data-i18n="th_micro">Доводка</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adv-ep-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card-solid" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="card-head"><span class="card-title" data-i18n="card_frame">Кадр эпизода</span></div>
+              <div class="video-box" style="height:220px;" id="ep-frame-box" data-i18n="frame_hint">Выберите эпизод в таблице слева</div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="sub-meta mono" style="white-space:nowrap;" id="ep-scrub-lbl">—</span>
+                <input type="range" id="ep-scrubber" min="0" max="0" value="0" disabled />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lightweight Match Log & 1-Click Quick Scan -->
+        <div class="card-solid" id="match-log-card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card-head">
+            <div>
+              <span class="card-title" data-i18n="mlog_title">Match Log & Quick Scan</span>
+              <div class="sub-meta" style="margin-top:2px;" data-i18n="mlog_sub">Link in-game match history notes to your active MW4 preset and run 1-click Quick Scan on attached clips</div>
+            </div>
+            <span class="sub-meta mono" id="mlog-count-lbl">0</span>
+          </div>
+          <div class="mlog-form">
+            <input type="text" id="in-mlog-title" data-i18n-ph="ph_mlog_title" placeholder="Match label" />
+            <input type="text" id="in-mlog-weapon" data-i18n-ph="ph_mlog_weapon" placeholder="Mode / Weapon" />
+            <input type="text" id="in-mlog-notes" data-i18n-ph="ph_mlog_notes" placeholder="Quick note" />
+            <button type="button" class="btn sm" id="btn-mlog-clip" data-i18n="btn_mlog_clip" style="white-space:nowrap;">+ Clip</button>
+            <button type="button" class="btn primary sm" id="btn-mlog-add" data-i18n="btn_mlog_add" style="white-space:nowrap;">Log Match</button>
+          </div>
+          <div class="mlog-tags-row">
+            <div class="seg-chips" id="mlog-tag-chips">
+              <button type="button" class="chip-btn" data-mtag="overshoot">Overshoot</button>
+              <button type="button" class="chip-btn" data-mtag="undershoot">Undershoot</button>
+              <button type="button" class="chip-btn" data-mtag="ads_in">ADS-in</button>
+              <button type="button" class="chip-btn" data-mtag="ads_hold">ADS-hold</button>
+              <button type="button" class="chip-btn" data-mtag="ads_out">ADS-out</button>
+            </div>
+            <span class="sub-meta mono" id="mlog-pending-clip" style="font-size:11.5px;"></span>
+          </div>
+          <div class="mlog-list" id="match-log-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Maintenance & Updates Modal -->
+  <div class="modal-backdrop" id="maint-modal">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span class="card-title" style="font-size:17px;" data-i18n="maint_title">Обновления и обслуживание</span>
+        <button class="btn sm" id="btn-close-maint" style="width:34px; padding:0;">×</button>
+      </div>
+      <div class="sub-meta mono" id="maint-ver-line">v1.1.0</div>
+
+      <div class="field">
+        <label data-i18n="maint_repo_lbl">GitHub репозиторий (опционально)</label>
+        <input type="text" id="maint-repo" placeholder="owner/repo" />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn sm" id="btn-check-online" data-i18n="btn_check_online">Проверить онлайн</button>
+        <button class="btn primary sm" id="btn-install-zip" data-i18n="btn_install_zip">Установить патч (.zip)</button>
+        <button class="btn sm" id="btn-rollback" data-i18n="btn_rollback" disabled>Откатить версию</button>
+      </div>
+
+      <div class="callout" id="maint-stats-box">—</div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="toggle-row"><span data-i18n="maint_chk_cache">Очистить временные файлы (_update_tmp и __pycache__)</span><label class="toggle"><input type="checkbox" id="m-chk-cache" checked/><span class="toggle-slider"></span></label></div>
+        <div class="toggle-row"><span data-i18n="maint_chk_reports">Очистить старые отчёты (data/reports/)</span><label class="toggle"><input type="checkbox" id="m-chk-reports"/><span class="toggle-slider"></span></label></div>
+        <div class="toggle-row"><span data-i18n="maint_chk_backup">Удалить бэкап предыдущей версии (_backup/)</span><label class="toggle"><input type="checkbox" id="m-chk-backup"/><span class="toggle-slider"></span></label></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between;">
+        <button class="btn sm" id="btn-run-cleanup" data-i18n="btn_run_cleanup">Очистить выбранное</button>
+        <button class="btn sm" id="btn-close-maint-2" data-i18n="btn_close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
