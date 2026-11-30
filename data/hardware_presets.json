@@ -1,0 +1,54 @@
+{
+  "presets": [
+    {
+      "id": "ultralight_glass_default",
+      "name": "Ultralight (<55g) + Speed / Glass",
+      "mouse": {
+        "model": "Ultralight Mouse",
+        "weight_g": 49.0,
+        "dpi_x": 1600,
+        "dpi_y": 1600,
+        "true_dpi_x": null,
+        "true_dpi_y": null,
+        "polling_hz": 1000,
+        "lod_mm": 1.0,
+        "motion_sync": false,
+        "angle_snapping": false,
+        "ripple_control": false,
+        "external_accel": "Off"
+      },
+      "surface": {
+        "pad_model": "Speed / Glass Pad",
+        "pad_type": "Control Glass",
+        "skates_type": "PTFE Dots",
+        "width_cm": 49.0,
+        "height_cm": 42.0
+      }
+    },
+    {
+      "id": "medium_cloth_default",
+      "name": "Medium (55–75g) + Balanced Cloth",
+      "mouse": {
+        "model": "Medium Mouse",
+        "weight_g": 62.0,
+        "dpi_x": 1600,
+        "dpi_y": 1600,
+        "true_dpi_x": null,
+        "true_dpi_y": null,
+        "polling_hz": 1000,
+        "lod_mm": 1.0,
+        "motion_sync": false,
+        "angle_snapping": false,
+        "ripple_control": false,
+        "external_accel": "Off"
+      },
+      "surface": {
+        "pad_model": "Balanced Cloth Pad",
+        "pad_type": "Balanced Cloth",
+        "skates_type": "Full-size PTFE",
+        "width_cm": 49.0,
+        "height_cm": 42.0
+      }
+    }
+  ]
+}
