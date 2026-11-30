@@ -64,7 +64,7 @@ python main.py
 
 ## VirusTotal & SHA-256 Integrity Check
 
-- **VirusTotal Scan:** [VIRUSTOTAL_LINK]
+- **VirusTotal Scan (`AimVODAnalyzer.exe`):** https://www.virustotal.com/gui/file/32e9f61e1b3d4fbe0638d13d7c1c3c3ed8e1cdc2176bb435d63e841230237b0e *(Note: the full .zip exceeds VT's 650 MB cap; AimVODAnalyzer.exe is an unsigned 34 KB C# stub from tools/build_portable.py that starts runtime\pythonw.exe app\main.py — you can also run runtime\pythonw.exe app\main.py directly without the .exe)*
 - **`AimVODAnalyzer.exe` (SHA-256):** `32e9f61e1b3d4fbe0638d13d7c1c3c3ed8e1cdc2176bb435d63e841230237b0e`
 - **`MW4_Aim_Telemetry_Portable_v1.1.0.zip` (SHA-256):** `cc96d3970f6c244ba733001fd791aeca6383b5b82c1feceff068031735997294`
 
