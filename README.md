@@ -1,8 +1,12 @@
 # MW4 Aim Telemetry
 
-A local Windows desktop tool I built for dialing in mouse sensitivity and ADS multipliers in **Call of Duty: Modern Warfare 4 (2026) / Warzone** — without web calculators, paywalls, or guessing what your mouse sensor is actually outputting.
+A free, offline-first sensitivity calculator, hardware True DPI calibrator, and 3-phase ADS flick analyzer for **Call of Duty: MW4 (2026) / Warzone**, **Apex Legends**, and **Fortnite**.
 
-Runs 100% offline, uses `< 1%` CPU/GPU when idle, starts fast (CV/video libraries are lazy-loaded only when you open VOD Analysis), and switches live between **English** and **Russian**.
+- **Try instantly in your browser (0 MB download, GitHub Pages):** **https://rwrrr1977-rgb.github.io/mw4-aim-telemetry/**
+- **Lite Windows Desktop Build (`14.1 MB`, plain `.cmd` launcher — no unsigned `.exe`):** **[GitHub Releases (v1.2.0)](../../releases)** — adds native Win32 Raw Input **True DPI Calibrator** (up to 8000 Hz) + Windows 11 dark titlebar.
+- **Full Offline VOD CUDA Build (`1.38 GB`):** optional release for local ShadowPlay/OBS CV video analysis.
+
+Runs 100% locally (`< 1%` idle CPU/GPU), includes a **30-Second Quick Setup** mode alongside full **Pro Mode**, and switches live between **English** and **Russian**.
 
 ![Profile, Grip & True DPI](docs/screenshots/01_profile_ergonomics.png)
 
