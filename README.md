@@ -32,8 +32,11 @@ Most web sensitivity calculators either push literal `1:1 cm/360°` across every
 ### Hardware True DPI Calibrator (`WM_INPUT`)
 ![True DPI Calibrator](docs/screenshots/03_true_dpi_calibrator.png)
 
-### Dynamic Flick Visualizer & Match Log
-![Dynamic Flick Visualizer and Match Log](docs/screenshots/04_flick_visualizer_match_log.png)
+### Dynamic Flick Visualizer & 3-Phase VOD Breakdown (`ADS-in` / `ADS-hold` / `ADS-out`)
+![VOD Report Breakdown](docs/screenshots/04_vod_report_breakdown.png)
+
+### Ready MW4 / Warzone Slot Recommendations
+![Ready MW4 Slot Recommendations](docs/screenshots/05_vod_slots_charts.png)
 
 ---
 
@@ -64,11 +67,10 @@ python main.py
 
 ## VirusTotal & SHA-256 Integrity Check
 
-- **VirusTotal Scan (`AimVODAnalyzer.exe`):** https://www.virustotal.com/gui/file/32e9f61e1b3d4fbe0638d13d7c1c3c3ed8e1cdc2176bb435d63e841230237b0e *(Note: the full .zip exceeds VT's 650 MB cap; AimVODAnalyzer.exe is an unsigned 34 KB C# stub from tools/build_portable.py that starts runtime\pythonw.exe app\main.py — you can also run runtime\pythonw.exe app\main.py directly without the .exe)*
+- **VirusTotal Scan (`AimVODAnalyzer.exe`):** https://www.virustotal.com/gui/file/32e9f61e1b3d4fbe0638d13d7c1c3c3ed8e1cdc2176bb435d63e841230237b0e
+  - *Note:* The `.zip` (`~1.38 GB`) exceeds VirusTotal's 650 MB upload cap, so the scan is for `AimVODAnalyzer.exe`. Because it is an unsigned ~34 KB C# stub that launches `runtime\pythonw.exe app\main.py` (`tools/build_portable.py`, ~45 lines), a few AV engines may flag heuristic false positives on unsigned launchers. You can inspect the launcher source in `tools/build_portable.py` or skip the `.exe` completely and run `runtime\pythonw.exe app\main.py` directly (or run from source with `python main.py`).
 - **`AimVODAnalyzer.exe` (SHA-256):** `32e9f61e1b3d4fbe0638d13d7c1c3c3ed8e1cdc2176bb435d63e841230237b0e`
 - **`MW4_Aim_Telemetry_Portable_v1.1.0.zip` (SHA-256):** `cc96d3970f6c244ba733001fd791aeca6383b5b82c1feceff068031735997294`
-
-*(You can also inspect the C# launcher source in `tools/build_portable.py` and the full Python/JS source right in this repo.)*
 
 ---
 
